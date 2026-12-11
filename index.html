@@ -70,7 +70,9 @@ function barNotes(tr,bar){const [root,maj]=PROG[tr][bar%4],ch=[0,maj?4:3,7],L=[]
   L.push([o,mf(n),mf(n),st*0.9,'square',tr===2?0.05:0.06]);
   if(k%4===0)L.push([o,mf(root-24),mf(root-24),st*3,'triangle',0.13]);
   if(tr===2&&k%8===0)L.push([o,120,40,0.12,'sine',0.2]);
-  if(tr>=1&&k%4===2)L.push([o,mf(root+ch[2]+24),mf(root+ch[2]+24),st*0.6,'sawtooth',0.02])}
+  if(tr>=1&&k%4===2)L.push([o,mf(root+ch[2]+24),mf(root+ch[2]+24),st*0.6,'sawtooth',0.02]);
+  if(tr===1&&k%2===0)L.push([o+st*1.5,mf(n+12),mf(n+12),st*1.2,'triangle',0.05])}
+ if(tr<2)for(const e of L)e[5]*=2;
  return L}
 const MU={next:0,bar:0,tr:-1};
 function musicTick(){if(q.get('manual')||!AU.ctx||AU.ctx.state!=='running')return;const c=AU.ctx;
@@ -97,7 +99,7 @@ function reel(cx,cy,r,a){disc(cx,cy,r,9);disc(cx,cy,r-5,0);disc(cx,cy,7,9);disc(
  for(let k=0;k<6;k++){const an=a+k*Math.PI/3;for(let d=3;d<7;d++)R(cx+Math.cos(an)*d,cy+Math.sin(an)*d,1,1,0)}}
 const STORY='YOU ARE THE LAST BYTE OF BLOCK 1.  THE TAPE IS SPINNING AND IT WILL NOT WAIT.  EVERY PLATFORM THAT HOLDS WEARS THE COLOUR OF THE BORDER.  WHEN THE BORDER FLASHES, THE TAPE IS ABOUT TO CHANGE.  GET TO 100 BEFORE THE LOAD ERROR GETS YOU.      ';
 G.ft=0;
-const CARDS=[['**** COMMODORE 64 BASIC V2 ****','','64K RAM SYSTEM  38911 BASIC BYTES FREE','','READY.','LOAD "LOADING",1','','PRESS PLAY ON TAPE','SEARCHING FOR LOADING','FOUND LOADING'],
+const CARDS=[['**** TAPE BASIC V2 ****','','64K RAM SYSTEM  38911 BASIC BYTES FREE','','READY.','LOAD "LOADING",1','','PRESS PLAY ON TAPE','SEARCHING FOR LOADING','FOUND LOADING'],
 ['THE TAPE IS 90 SECONDS LONG.','YOU ARE THE LAST BYTE OF BLOCK 1.','','THE BORDER SAYS WHAT HOLDS YOU.','WHEN IT FLASHES, THE TAPE IS','ABOUT TO CHANGE COLOUR.','','FALL AND THE LOAD FAILS.','','ARROWS MOVE   SPACE JUMP','TOUCH: USE THE BUTTONS BELOW','PRESS SPACE OR TAP TO LOAD']];
 G.card=0;G.ty=0;G.endT=0;
 function basicScreen(lines,n,cur){R(0,0,320,200,14);R(16,16,288,168,6);let left=n,y=34;for(const ln of lines){const t=ln.slice(0,Math.max(0,left));if(left>0)txt(t,24,y,1);left-=ln.length+1;y+=12}
@@ -174,7 +176,7 @@ function draw(){if(G.mode==='story'){drawStory();return}if(G.mode==='done'){draw
   if(G.ground&&G.landT>0)R(a-1,b+16,12,1,12)}
  R(16,16,288,10,0);txt('LOADING '+String(Math.floor(G.pct)).padStart(2,'0')+'%',20,24,1);txt('HOLDS',112,24,1);R(144,18,12,6,G.solid);R(144,18,12,1,1);
  if(warn){txt('NEXT',166,24,flash?1:12);R(193,17,14,8,1);R(194,18,12,6,G.next);}
- txt('TRIES '+G.lives,252,24,7);
+ txt('TRIES LEFT '+G.lives,238,24,7);if(G.mode==='play'&&G.t<300){txt(G.t<150?'HOLDS = COLOUR OF THE BORDER. STAND ON IT':'NEXT = THE COLOUR AFTER THE FLASH',G.t<150?52:70,74,1)}
  R(20,176,280,3,11);R(20,176,Math.floor(2.8*G.pct),3,7);
  if(G.pct<100&&((G.ft>>4)&1))R(20+Math.floor(2.8*G.pct),172,6,9,1);
  if(G.mode==='over'){R(70,70,180,50,2);R(72,72,176,46,0);txt('?LOAD ERROR',116,92,1);txt(G.touch?'TAP TO RETRY':'PRESS SPACE OR R',G.touch?126:106,108,7)}
@@ -203,3 +205,4 @@ addEventListener('keyup',e=>{const i=G.input;if(isL(e))i.l=0;if(isR(e))i.r=0;if(
 let acc=0,last=performance.now();function frame(n){acc+=Math.min(100,n-last);last=n;while(acc>=16.667){if(!q.get('manual'))tick();acc-=16.667}draw();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 window.tick=tick;window.draw=draw;
                                                                                                                                                                                                                </script>
+<script defer src="https://static.itch.io/htmlgame.js" type="text/javascript"></script><script defer src="https://static.itch.io/htmlgame.js" type="text/javascript"></script>
